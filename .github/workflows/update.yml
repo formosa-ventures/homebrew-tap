@@ -1,0 +1,48 @@
+name: Update formula
+
+# Copies arneb.rb from the latest Arneb release into Formula/. Arneb's release
+# workflow can push the formula here itself when it has a HOMEBREW_TAP_TOKEN
+# secret; this job needs no secret, so the tap follows releases without one.
+# Run it by hand right after a release, or wait for the next hour.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Update Formula/arneb.rb
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the latest release's formula
+        id: fetch
+        run: |
+          url=https://github.com/formosa-ventures/arneb/releases/latest/download/arneb.rb
+          # A release is published a few minutes before its files are attached.
+          if ! curl -fsSL --retry 3 -o "$RUNNER_TEMP/arneb.rb" "$url"; then
+            echo "The latest release has no arneb.rb yet." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          ruby -c "$RUNNER_TEMP/arneb.rb"
+          grep -q '^class Arneb < Formula$' "$RUNNER_TEMP/arneb.rb"
+          mkdir -p Formula
+          cp "$RUNNER_TEMP/arneb.rb" Formula/arneb.rb
+          echo "fetched=true" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        if: ${{ steps.fetch.outputs.fetched == 'true' }}
+        run: |
+          if [ -z "$(git status --porcelain Formula/arneb.rb)" ]; then
+            echo "Formula/arneb.rb is up to date."
+            exit 0
+          fi
+          version=$(sed -n 's|.*/releases/download/v\([^/]*\)/.*|\1|p' Formula/arneb.rb | head -n 1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/arneb.rb
+          git commit -m "arneb $version"
+          git push
