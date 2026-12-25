@@ -8,23 +8,23 @@ class Arneb < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.5/arneb-v0.3.5-aarch64-apple-darwin.tar.gz"
-      sha256 "0e06a8367502a718d4ae980efc0cc61df573573ef16e69a6443806d16c51532e"
+      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.6/arneb-v0.3.6-aarch64-apple-darwin.tar.gz"
+      sha256 "ec9b0ab212734d63def48fb8eed3567478bb26cb772f0f0a74aa4f9bcb558b62"
     end
     on_intel do
-      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.5/arneb-v0.3.5-x86_64-apple-darwin.tar.gz"
-      sha256 "c60a69ddcb2d40b8b34511ee909b96abc36ac7fe855912655ff6c0321919ef19"
+      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.6/arneb-v0.3.6-x86_64-apple-darwin.tar.gz"
+      sha256 "b35a092a977911bf9c6813bb3e194ed3c9ac98d34ba459d5c2e9f736342c888e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.5/arneb-v0.3.5-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "4905dd363778c2abb4a301719d605e0a0f067c29b6dcfd8c2dc30f1c083673f0"
+      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.6/arneb-v0.3.6-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "538bcfb275eabf50325325f71e20f82c798f3793ed06ecfe098ad5431cba82da"
     end
     on_intel do
-      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.5/arneb-v0.3.5-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "2d94e5fc34a2e9f43e1a776a16a9c5fd8b1982ffd05097587e9625060af33162"
+      url "https://github.com/formosa-ventures/arneb/releases/download/v0.3.6/arneb-v0.3.6-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f99871b4eafbb03fb7827472a372496006ecaa2eca73317d1af3af370c1ffabc"
     end
   end
 
